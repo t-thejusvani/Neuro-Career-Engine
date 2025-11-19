@@ -1,0 +1,7 @@
+{
+  "name": "Neuron Career Engine",
+  "description": "An advanced AI-powered psychometric career guidance system that maps personality, skills, and interests to actionable career paths.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
