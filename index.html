@@ -2,8 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Neuron Career Engine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Neury - Your Career Companion</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
@@ -25,6 +25,28 @@
             },
             animation: {
               'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'bounce-slight': 'bounce 3s infinite',
+              'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+              'blink': 'blink 4s infinite',
+              'sway': 'sway 3s ease-in-out infinite',
+              'spin-slow': 'spin 8s linear infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              blink: {
+                '0%, 90%, 100%': { transform: 'scaleY(1)' },
+                '95%': { transform: 'scaleY(0.1)' },
+              },
+              sway: {
+                '0%, 100%': { transform: 'rotate(-3deg)' },
+                '50%': { transform: 'rotate(3deg)' },
+              }
+            },
+            screens: {
+              'print': {'raw': 'print'},
             }
           },
         },
@@ -34,20 +56,56 @@
       body {
         background-color: #0f172a;
         color: #f8fafc;
+        -webkit-tap-highlight-color: transparent;
       }
       /* Custom scrollbar */
       ::-webkit-scrollbar {
-        width: 8px;
+        width: 6px;
       }
       ::-webkit-scrollbar-track {
         background: #1e293b; 
       }
       ::-webkit-scrollbar-thumb {
         background: #475569; 
-        border-radius: 4px;
+        border-radius: 3px;
       }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #64748b; 
+      .glass-panel {
+        background: rgba(30, 41, 59, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      @media print {
+        body {
+          background-color: white !important;
+          color: black !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        #root {
+          background-color: white !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+        /* Ensure charts and cards print nicely */
+        .bg-neuron-card, .bg-slate-900, .bg-slate-800 {
+          background-color: #f1f5f9 !important; /* light gray for print */
+          border: 1px solid #cbd5e1 !important;
+          color: black !important;
+          box-shadow: none !important;
+        }
+        .text-white {
+          color: #0f172a !important;
+        }
+        .text-slate-400, .text-slate-300, .text-slate-500 {
+          color: #475569 !important;
+        }
+        /* Hide fixed headers/progress bars */
+        .fixed {
+          position: static !important;
+        }
       }
     </style>
   <script type="importmap">

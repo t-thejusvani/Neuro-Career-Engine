@@ -1,7 +1,5 @@
 {
-  "name": "Neuron Career Engine",
+  "name": "Neury - Your Career Companion",
   "description": "An advanced AI-powered psychometric career guidance system that maps personality, skills, and interests to actionable career paths.",
-  "requestFramePermissions": [
-    "geolocation"
-  ]
+  "requestFramePermissions": []
 }

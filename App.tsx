@@ -3,7 +3,9 @@ import { AppState, UserProfile, AnalysisResult } from './types';
 import { analyzeCareerPath } from './services/geminiService';
 import InputWizard from './components/InputWizard';
 import AnalysisResults from './components/AnalysisResults';
-import { BrainCircuit, Loader2 } from 'lucide-react';
+import { Brain, Loader2, Sparkles, ArrowRight } from 'lucide-react';
+import NeuronMascot from './components/NeuronMascot';
+import NeuryLogo from './components/NeuryLogo';
 
 const App: React.FC = () => {
   const [appState, setAppState] = useState<AppState>(AppState.WELCOME);
@@ -25,45 +27,59 @@ const App: React.FC = () => {
     switch (appState) {
       case AppState.WELCOME:
         return (
-          <div className="text-center space-y-8 max-w-2xl mx-auto animate-fade-in mt-20">
-            <div className="relative inline-block">
-              <div className="absolute inset-0 bg-neuron-primary blur-3xl opacity-20 rounded-full"></div>
-              <BrainCircuit className="w-24 h-24 text-neuron-primary relative z-10 mx-auto animate-pulse-slow" />
+          <div className="flex flex-col items-center justify-center min-h-[80vh] p-6 text-center animate-fade-in-up max-w-md mx-auto md:max-w-2xl">
+            
+            {/* Logo / Mascot Area */}
+            <div className="relative mb-12 mt-8">
+              <div className="relative z-10 hover:scale-110 transition-transform duration-500 cursor-pointer">
+                 <div className="absolute inset-0 bg-blue-500/30 blur-[60px] rounded-full animate-pulse"></div>
+                 {/* Animated Mascot */}
+                 <NeuronMascot className="w-48 h-48 md:w-56 md:h-56 drop-shadow-2xl" />
+              </div>
+              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-white text-neuron-dark px-4 py-1 rounded-full font-bold text-xs tracking-widest shadow-lg whitespace-nowrap z-20 border border-slate-200">
+                AI POWERED
+              </div>
             </div>
-            <h1 className="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400 tracking-tighter">
-              NEURON
-              <span className="block text-2xl font-normal text-neuron-primary font-mono tracking-widest mt-2">CAREER ENGINE</span>
+
+            <h1 className="text-5xl md:text-6xl font-bold text-white tracking-tight mb-4 drop-shadow-lg">
+              Neury.
             </h1>
-            <p className="text-xl text-slate-400 leading-relaxed">
-              The advanced AI system that decodes your personality, interests, and cognitive style to engineer your perfect career path.
+            <p className="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-lg mx-auto">
+              Your personal AI career companion. <br className="hidden md:block" />
+              Decode your psychology, find your purpose.
             </p>
+
             <button 
-              onClick={() => setAppState(AppState.INPUT_PROFILE)}
-              className="px-10 py-4 bg-white text-slate-900 rounded-full font-bold text-lg hover:bg-slate-200 transition-transform hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.3)]"
+              onClick={() => setAppState(AppState.WIZARD)}
+              className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 bg-neuron-primary font-lg rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neuron-primary hover:bg-sky-400 hover:scale-105 active:scale-95 w-full md:w-auto shadow-[0_0_30px_rgba(14,165,233,0.5)]"
             >
-              Initialize Engine
+              <span className="mr-2">Start Journey</span>
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
+            
+            <p className="mt-8 text-xs text-slate-500 uppercase tracking-widest font-medium">
+              Over 1 Million Paths Analyzed
+            </p>
           </div>
         );
 
-      case AppState.INPUT_PROFILE:
-      case AppState.INPUT_PSYCH:
-      case AppState.INPUT_PREFS:
+      case AppState.WIZARD:
         return (
-          <div className="pt-10 px-4">
+          <div className="w-full max-w-3xl mx-auto pt-4 md:pt-10 px-4">
             <InputWizard onSubmit={startAnalysis} />
           </div>
         );
 
       case AppState.ANALYZING:
         return (
-          <div className="flex flex-col items-center justify-center h-[60vh] space-y-6">
-            <Loader2 className="w-16 h-16 text-neuron-primary animate-spin" />
-            <div className="text-center space-y-2">
-              <h2 className="text-2xl font-bold text-white">Processing Neural Data</h2>
-              <p className="text-slate-400 animate-pulse">Analyzing Big Five traits...</p>
-              <p className="text-slate-400 animate-pulse delay-75">Mapping cognitive patterns...</p>
-              <p className="text-slate-400 animate-pulse delay-150">Matching global career databases...</p>
+          <div className="flex flex-col items-center justify-center h-[80vh] space-y-8 px-6 text-center">
+            <div className="relative">
+               <Loader2 className="w-20 h-20 text-neuron-primary animate-spin" />
+               <Sparkles className="w-8 h-8 text-neuron-secondary absolute -top-2 -right-2 animate-bounce-slight" />
+            </div>
+            <div className="space-y-3">
+              <h2 className="text-3xl font-bold text-white">Neury is thinking...</h2>
+              <p className="text-slate-400 animate-pulse">Synthesizing psychometrics with global market data.</p>
             </div>
           </div>
         );
@@ -74,16 +90,16 @@ const App: React.FC = () => {
       case AppState.ERROR:
         return (
           <div className="text-center pt-20 px-4">
-            <div className="inline-block p-4 bg-red-500/10 rounded-full mb-4">
-               <BrainCircuit className="w-12 h-12 text-red-500" />
+            <div className="inline-block p-6 bg-red-500/10 rounded-full mb-6">
+               <Brain className="w-12 h-12 text-red-500" />
             </div>
-            <h2 className="text-2xl font-bold text-white mb-2">System Malfunction</h2>
-            <p className="text-slate-400 mb-8">The neural link was interrupted. Please try again.</p>
+            <h2 className="text-2xl font-bold text-white mb-2">Connection Interrupted</h2>
+            <p className="text-slate-400 mb-8 max-w-xs mx-auto">Neury encountered an issue processing your neural map. Please check your connection.</p>
             <button 
               onClick={() => setAppState(AppState.WELCOME)}
-              className="px-6 py-3 bg-slate-800 text-white rounded-lg hover:bg-slate-700"
+              className="px-8 py-3 bg-slate-800 text-white rounded-full hover:bg-slate-700 font-medium"
             >
-              Reboot System
+              Try Again
             </button>
           </div>
         );
@@ -91,11 +107,18 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-neuron-dark text-slate-200 font-sans selection:bg-neuron-primary/30 pb-12">
-      {/* Background Grid Effect */}
+    <div className="min-h-screen bg-neuron-dark text-slate-200 font-sans selection:bg-neuron-primary/30 pb- safe-bottom">
+      {/* Background Effects */}
       <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-5 pointer-events-none"></div>
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none opacity-20"></div>
+      <div className="fixed inset-0 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 pointer-events-none -z-10"></div>
       
+      {/* Top Nav with Logo */}
+      <div className="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-10 pointer-events-none">
+         <div className="pointer-events-auto">
+            <NeuryLogo />
+         </div>
+      </div>
+
       {renderContent()}
     </div>
   );

@@ -1,15 +1,36 @@
+
 // User Input Types
+
+export interface Psychometrics {
+  socialBattery: string; 
+  conflictStyle: string; 
+  workMotivation: string; 
+  flowState: string; 
+  problemSolving: string; 
+  riskTolerance: string;
+  leadershipStyle: string; 
+  stressResponse: string; 
+  detailOrientation: string;
+  binaryPreferences: string[];
+  feedbackPreference?: string; // NEW
+  noveltyPreference?: string; // NEW
+  structurePreference?: string; // NEW
+}
+
 export interface UserProfile {
   name: string;
-  location: string;
-  currentRole: string;
-  educationLevel: string;
-  bio: string; // Free text self-description
+  country: string;
+  city: string;
+  studyLocations: string[];
+  currentEducation: string;
+  currentRole?: string;
+  careerGoal?: 'pivot' | 'grow' | 'start';
+  learningPreference: 'degree' | 'certification' | 'self-taught' | 'bootcamp';
   skills: string[];
   interests: string[];
+  psychometrics: Psychometrics;
   workStyle: 'remote' | 'hybrid' | 'onsite' | 'any';
-  riskTolerance: 'low' | 'moderate' | 'high';
-  leadershipPreference: 'individual' | 'team_lead' | 'executive';
+  dreamProject: string;
 }
 
 // AI Response Types
@@ -27,6 +48,7 @@ export interface CareerPath {
   salaryRange: string;
   growthOutlook: string;
   roadmap: string[];
+  topCompanies: string[]; // NEW
 }
 
 export interface University {
@@ -46,7 +68,7 @@ export interface ActionPlan {
 export interface AnalysisResult {
   psychologicalSummary: string;
   bigFive: PersonalityTrait[];
-  riasecCode: string; // e.g. "ENT"
+  riasecCode: string;
   workEnvironmentAnalysis: string;
   recommendedCareers: CareerPath[];
   educationRecommendations: University[];
@@ -55,9 +77,7 @@ export interface AnalysisResult {
 
 export enum AppState {
   WELCOME = 'WELCOME',
-  INPUT_PROFILE = 'INPUT_PROFILE',
-  INPUT_PSYCH = 'INPUT_PSYCH',
-  INPUT_PREFS = 'INPUT_PREFS',
+  WIZARD = 'WIZARD',
   ANALYZING = 'ANALYZING',
   RESULTS = 'RESULTS',
   ERROR = 'ERROR'
